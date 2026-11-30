@@ -1,19 +1,161 @@
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080d0b;color:white;min-height:100vh}
-.header{min-height:75px;background:#101914;border-bottom:1px solid #244b32;display:flex;justify-content:space-between;align-items:center;padding:0 8%}
-.logo{font-size:23px;font-weight:bold;color:white;letter-spacing:2px}.logo span{color:#39e75f}
-.status{color:#39e75f;font-size:12px}
-.contenedor{width:90%;max-width:1100px;margin:60px auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.presentacion h1{font-size:42px;line-height:1.3;margin:20px 0}.presentacion h1 span{color:#39e75f}
-.presentacion p{color:#aab5ad;line-height:1.7}.presentacion .etiqueta{color:#39e75f;font-size:13px;letter-spacing:3px}
-.formulario{background:#111b15;border:1px solid #285b39;border-radius:15px;padding:35px;box-shadow:0 0 25px rgba(57,231,95,.08)}
-.formulario h2{color:#39e75f;margin-bottom:10px}.subtitulo{color:#9daaa0;font-size:13px;margin-bottom:25px}
-.campo{margin-bottom:20px}.campo label{display:block;margin-bottom:9px;font-size:14px}
-.campo input,.campo select{width:100%;padding:14px;background:#080f0a;color:white;border:1px solid #34533d;border-radius:7px;outline:none}
-.campo input:focus,.campo select:focus{border-color:#39e75f}.campo select option{background:#111b15}
-.privacidad{color:#aab5ad;font-size:12px;line-height:1.5;margin:20px 0}
-button{width:100%;padding:15px;background:#39e75f;color:#07100a;border:0;border-radius:7px;font-weight:bold;cursor:pointer;transition:.3s}
-button:hover:not(:disabled){background:#24c84b;transform:translateY(-2px)}button:disabled{opacity:.65;cursor:not-allowed}
-.mensaje{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
-footer{text-align:center;padding:25px;color:#829087;font-size:12px}
-@media(max-width:800px){.contenedor{grid-template-columns:1fr;margin:35px auto;gap:30px}.presentacion h1{font-size:32px}.formulario{padding:25px}.header{padding:0 5%}}
+* { box-sizing: border-box; }
+:root {
+  --fondo: #080d0b;
+  --panel: #101914;
+  --panel2: #17251c;
+  --verde: #39e75f;
+  --verde-oscuro: #1da85a;
+  --texto: #f1f7f2;
+  --suave: #a9b9ad;
+  --borde: #244b32;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #173522, var(--fondo) 58%);
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.header {
+  min-height: 70px;
+  padding: 16px clamp(18px, 5vw, 70px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(8, 15, 11, .96);
+  border-bottom: 1px solid var(--borde);
+}
+.logo {
+  color: var(--texto);
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 22px;
+  text-decoration: none;
+}
+.logo span, h1 span { color: var(--verde); }
+.status, .etiqueta {
+  color: var(--verde);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+.contenedor {
+  width: min(100% - 32px, 1100px);
+  margin: 55px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+  align-items: center;
+}
+.presentacion h1, .admin-caja h1, .panel-titulo h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+.presentacion > p:last-of-type, .admin-descripcion {
+  color: var(--suave);
+  line-height: 1.6;
+}
+.formulario, .admin-caja, .tabla-caja {
+  background: rgba(16, 25, 20, .97);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 18px 50px #0006;
+}
+h2 { margin: 0 0 8px; }
+.subtitulo { color: var(--suave); margin: 0 0 24px; }
+.campo { display: flex; flex-direction: column; gap: 8px; margin: 17px 0; }
+label { font-size: 14px; font-weight: 700; }
+input, select {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  color: var(--texto);
+  background: #0b160f;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--verde); box-shadow: 0 0 0 3px #39e75f20; }
+button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: var(--verde);
+  color: #07140c;
+  font-weight: 900;
+  cursor: pointer;
+}
+button:hover { background: #65f09a; }
+button:disabled { opacity: .6; cursor: wait; }
+form > button[type="submit"] { width: 100%; margin-top: 12px; }
+.privacidad, .ayuda-campo { color: var(--suave); font-size: 12px; line-height: 1.5; }
+.ayuda-campo { margin-top: -3px; }
+.mensaje { min-height: 20px; font-size: 14px; line-height: 1.5; }
+.mensaje.error { color: #ff8888; }
+.mensaje.correcto { color: var(--verde); }
+.juegos-destacados { display: grid; gap: 12px; margin-top: 28px; }
+.juegos-destacados span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 11px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #101914cc;
+  color: var(--texto);
+  font-weight: 700;
+}
+.pagina-registro .logo-pixel,
+.pagina-registro .titulo-pixel {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  letter-spacing: 0;
+  text-shadow: 3px 3px 0 #145b2b;
+}
+.pagina-registro .logo-pixel { font-size: clamp(12px, 2vw, 18px); }
+.pagina-registro .titulo-pixel {
+  display: inline-block;
+  font-size: clamp(17px, 2.6vw, 27px);
+  line-height: 1.7;
+}
+.exito-pantalla {
+  min-height: calc(100vh - 110px);
+  width: 100%;
+  padding: 36px 18px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(circle at center, #153d24 0%, #080d0b 68%);
+}
+.exito-pantalla[hidden] { display: none !important; }
+.exito-contenido {
+  width: min(100%, 700px);
+  padding: clamp(28px, 6vw, 60px);
+  border: 1px solid var(--borde);
+  border-radius: 22px;
+  background: #101914;
+  box-shadow: 0 20px 70px #0009, 0 0 35px #39e75f18;
+}
+.exito-icono { font-size: clamp(54px, 10vw, 90px); margin-bottom: 18px; }
+.exito-contenido h1 {
+  color: var(--verde);
+  font-size: clamp(28px, 6vw, 48px);
+  line-height: 1.2;
+  margin: 16px 0;
+  text-shadow: 3px 3px 0 #145b2b;
+}
+.exito-contenido > p:not(.etiqueta) { font-size: clamp(18px, 3vw, 24px); }
+.exito-secundario { color: var(--suave); font-size: 15px !important; }
+.exito-contenido button { margin-top: 18px; }
+footer { text-align: center; color: var(--suave); padding: 20px; font-size: 12px; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .contenedor { grid-template-columns: 1fr; margin: 32px auto; gap: 24px; }
+  .header { align-items: flex-start; }
+  .status { text-align: right; }
+  .juegos-destacados span { width: 100%; }
+}
