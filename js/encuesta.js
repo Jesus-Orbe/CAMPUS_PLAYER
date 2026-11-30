@@ -4,7 +4,6 @@ const boton = document.getElementById("btnEnviar");
 const telefonoInput = document.getElementById("telefono");
 const contenidoRegistro = document.getElementById("contenidoRegistro");
 const exitoPantalla = document.getElementById("exitoPantalla");
-const nuevoRegistroBtn = document.getElementById("nuevoRegistroBtn");
 
 // Permite escribir únicamente números y limita el campo a 10 dígitos.
 telefonoInput.addEventListener("input", () => {
