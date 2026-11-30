@@ -1,56 +1,81 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Survey | Registro</title>
-    <link rel="stylesheet" href="css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0b">
+  <title>CAMPUS PLAYER | Registro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
-    <header class="header">
-        <div class="logo">CAMPUS<span>PLAYER</span></div>
-        <div class="status">● SISTEMA ACTIVO</div>
-    </header>
-    <main class="contenedor">
-        <section class="presentacion">
-            <p class="etiqueta">PLATAFORMA DE REGISTRO</p>
-            <h1>BIENVENIDO A <span>CAMPUS PLAYER</span></h1>
-            <p>Registra tu participación y cuéntanos cuál de nuestros juegos has probado.</p>
-        </section>
-        <section class="formulario">
-            <h2>Registro de jugador</h2>
-            <p class="subtitulo">Completa todos los campos solicitados.</p>
-            <form id="formEncuesta">
-                <div class="campo">
-                    <label for="nombre">Nombre completo</label>
-                    <input type="text" id="nombre" maxlength="120" placeholder="Ingresa tus nombres y apellidos" required>
-                </div>
-                <div class="campo">
-                    <label for="telefono">Número de teléfono</label>
-                    <input type="tel" id="telefono" placeholder="Ej. 0991234567" pattern="[0-9]{7,15}" maxlength="15" required>
-                </div>
-                <div class="campo">
-                    <label for="usuario">Usuario registrado en el juego</label>
-                    <input type="text" id="usuario" maxlength="60" placeholder="Ingresa tu nombre de usuario" required>
-                </div>
-                <div class="campo">
-                    <label for="juego">Selecciona el juego que utilizaste</label>
-                    <select id="juego" required>
-                        <option value="">Selecciona un juego</option>
-                        <option value="Ajedrez">♟ Ajedrez Battle Cats</option>
-                        <option value="Lluvia">🌧 Call of Rain</option>
-                        <option value="Space">🚀 Space Waves </option>
-                    </select>
-                </div>
-                <p class="privacidad">Tus datos serán utilizados únicamente para el registro y análisis de participación.</p>
-                <button type="submit" id="btnEnviar">REGISTRAR PARTICIPACIÓN</button>
-                <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-            </form>
-        </section>
-    </main>
-    <footer><p>CAMPUS PLAYER © 2026 | Todos los derechos reservados</p></footer>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase.js"></script>
-    <script src="js/encuesta.js"></script>
+<body class="pagina-registro">
+  <header class="header">
+    <a class="logo logo-pixel" href="index.html">CAMPUS<span>PLAYER</span></a>
+    <span class="status">● SISTEMA ACTIVO</span>
+  </header>
+
+  <main class="contenedor" id="contenidoRegistro">
+    <section class="presentacion">
+      <p class="etiqueta">PLATAFORMA DE REGISTRO</p>
+      <h1>BIENVENIDO A <span class="titulo-pixel">CAMPUS PLAYER</span></h1>
+      <p>Registra tu participación y cuéntanos cuál de nuestros juegos has probado.</p>
+      <div class="juegos-destacados" aria-label="Juegos disponibles">
+        <span>🎮 Ajedrez Battle Cats</span>
+        <span>🌧️ Call of Rain</span>
+        <span>🚀 Space waves</span>
+      </div>
+    </section>
+
+    <section class="formulario">
+      <h2>🎮 Registro de jugador</h2>
+      <p class="subtitulo">Completa todos los campos solicitados.</p>
+      <form id="formEncuesta">
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" maxlength="120" placeholder="Ingresa tus nombres y apellidos" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="telefono">Número de teléfono</label>
+          <input type="tel" id="telefono" placeholder="Ej. 0991234567" inputmode="numeric" autocomplete="tel" maxlength="10" minlength="10" pattern="[0-9]{10}" required>
+          <small class="ayuda-campo">Ingresa exactamente 10 números.</small>
+        </div>
+        <div class="campo">
+          <label for="usuario">Usuario registrado en el juego</label>
+          <input type="text" id="usuario" maxlength="60" placeholder="Ingresa tu nombre de usuario" required>
+        </div>
+        <div class="campo">
+          <label for="juego">Selecciona el juego que utilizaste</label>
+          <select id="juego" required>
+            <option value="">Selecciona un juego</option>
+            <option value="Ajedrez Battle Cats">♟️ Ajedrez Battle Cats</option>
+            <option value="Call of Rain">🌧️ Call of Rain</option>
+            <option value="Space waves">🚀 Space waves</option>
+          </select>
+        </div>
+        <p class="privacidad">Tus datos serán utilizados únicamente para el registro y análisis de participación.</p>
+        <button type="submit" id="btnEnviar">🎮 REGISTRAR PARTICIPACIÓN</button>
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <section id="exitoPantalla" class="exito-pantalla" hidden role="status" aria-live="polite">
+    <div class="exito-contenido">
+      <div class="exito-icono">🏆</div>
+      <p class="etiqueta">CAMPUS PLAYER</p>
+      <h1>¡REGISTRO EXITOSO!</h1>
+      <p>Su registro fue exitoso.</p>
+      <p class="exito-secundario">Gracias por participar. ¡Nos vemos en el juego!</p>
+      <button type="button" id="nuevoRegistroBtn">REGISTRAR OTRO PARTICIPANTE</button>
+    </div>
+  </section>
+
+  <footer><p>CAMPUS PLAYER © 2026 | Todos los derechos reservados</p></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/encuesta.js"></script>
 </body>
 </html>
