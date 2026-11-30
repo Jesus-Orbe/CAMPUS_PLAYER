@@ -159,3 +159,9 @@ footer { text-align: center; color: var(--suave); padding: 20px; font-size: 12px
   .status { text-align: right; }
   .juegos-destacados span { width: 100%; }
 }
+#exitoPantalla h1,
+#exitoPantalla h2 {
+    font-family: "Press Start 2P", cursive;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
