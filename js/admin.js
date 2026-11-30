@@ -298,13 +298,13 @@ function actualizarResumen() {
     document.getElementById("totalRegistros").textContent = registros.length;
 
     document.getElementById("totalAjedrez").textContent =
-        registros.filter(r => r.juego === "Ajedrez").length;
+        registros.filter(r => r.juego === "Ajedrez Battle Cats").length;
 
     document.getElementById("totalLluvia").textContent =
-        registros.filter(r => r.juego === "Lluvia").length;
+        registros.filter(r => r.juego === "Call of Rain").length;
 
     document.getElementById("totalSpace").textContent =
-        registros.filter(r => r.juego === "Space").length;
+        registros.filter(r => r.juego === "Space Waves").length;
 }
 
 
