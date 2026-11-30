@@ -1,0 +1,19 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080d0b;color:white;min-height:100vh}
+.header{min-height:75px;background:#101914;border-bottom:1px solid #244b32;display:flex;justify-content:space-between;align-items:center;padding:0 8%}
+.logo{font-size:23px;font-weight:bold;color:white;letter-spacing:2px}.logo span{color:#39e75f}
+.status{color:#39e75f;font-size:12px}
+.contenedor{width:90%;max-width:1100px;margin:60px auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.presentacion h1{font-size:42px;line-height:1.3;margin:20px 0}.presentacion h1 span{color:#39e75f}
+.presentacion p{color:#aab5ad;line-height:1.7}.presentacion .etiqueta{color:#39e75f;font-size:13px;letter-spacing:3px}
+.formulario{background:#111b15;border:1px solid #285b39;border-radius:15px;padding:35px;box-shadow:0 0 25px rgba(57,231,95,.08)}
+.formulario h2{color:#39e75f;margin-bottom:10px}.subtitulo{color:#9daaa0;font-size:13px;margin-bottom:25px}
+.campo{margin-bottom:20px}.campo label{display:block;margin-bottom:9px;font-size:14px}
+.campo input,.campo select{width:100%;padding:14px;background:#080f0a;color:white;border:1px solid #34533d;border-radius:7px;outline:none}
+.campo input:focus,.campo select:focus{border-color:#39e75f}.campo select option{background:#111b15}
+.privacidad{color:#aab5ad;font-size:12px;line-height:1.5;margin:20px 0}
+button{width:100%;padding:15px;background:#39e75f;color:#07100a;border:0;border-radius:7px;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover:not(:disabled){background:#24c84b;transform:translateY(-2px)}button:disabled{opacity:.65;cursor:not-allowed}
+.mensaje{margin-top:15px;text-align:center;font-size:14px;line-height:1.5}
+footer{text-align:center;padding:25px;color:#829087;font-size:12px}
+@media(max-width:800px){.contenedor{grid-template-columns:1fr;margin:35px auto;gap:30px}.presentacion h1{font-size:32px}.formulario{padding:25px}.header{padding:0 5%}}

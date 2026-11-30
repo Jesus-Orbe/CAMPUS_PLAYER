@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Player | Administración</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">CAMPUS<span>PLAYER</span></div>
+    <div class="status">● PANEL ADMINISTRATIVO</div>
+</header>
+
+<main class="admin-contenedor">
+
+    <!-- INICIO DE SESIÓN -->
+    <section class="admin-caja" id="loginCaja">
+        <p class="etiqueta">ACCESO RESTRINGIDO</p>
+        <h1>Panel de <span>administración</span></h1>
+        <p class="admin-descripcion">
+            Inicia sesión para consultar los registros.
+        </p>
+
+        <form id="loginForm">
+            <div class="campo">
+                <label for="correo">Correo del administrador</label>
+                <input id="correo" type="email"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="campo">
+                <label for="contrasena">Contraseña</label>
+                <input id="contrasena" type="password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" id="loginBtn">
+                INICIAR SESIÓN
+            </button>
+
+            <p id="loginMensaje" class="mensaje"
+               role="status" aria-live="polite"></p>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="#" id="olvidoClave">
+                ¿Olvidaste tu contraseña?
+            </a>
+        </p>
+    </section>
+
+
+    <!-- FORMULARIO PARA RECUPERAR CONTRASEÑA -->
+    <section class="admin-caja" id="recuperarCaja" hidden>
+        <p class="etiqueta">RECUPERACIÓN DE CUENTA</p>
+        <h1>Recuperar <span>contraseña</span></h1>
+
+        <p class="admin-descripcion">
+            Escribe el correo de tu cuenta administradora.
+            Te enviaremos un enlace de recuperación.
+        </p>
+
+        <form id="recuperarForm">
+            <div class="campo">
+                <label for="correoRecuperacion">Correo electrónico</label>
+                <input id="correoRecuperacion" type="email"
+                       autocomplete="email" required>
+            </div>
+
+            <button type="submit" id="recuperarBtn">
+                ENVIAR CORREO DE RECUPERACIÓN
+            </button>
+
+            <p id="recuperarMensaje" class="mensaje"
+               role="status" aria-live="polite"></p>
+        </form>
+
+        <p style="text-align:center; margin-top:15px;">
+            <a href="#" id="volverLogin">Volver al inicio de sesión</a>
+        </p>
+    </section>
+
+
+    <!-- ESTABLECER NUEVA CONTRASEÑA DESDE EL CORREO -->
+    <section class="admin-caja" id="nuevaClaveCaja" hidden>
+        <p class="etiqueta">RECUPERACIÓN DE CUENTA</p>
+        <h1>Nueva <span>contraseña</span></h1>
+
+        <p class="admin-descripcion">
+            Escribe y confirma tu nueva contraseña.
+        </p>
+
+        <form id="nuevaClaveForm">
+            <div class="campo">
+                <label for="claveRecuperada">Nueva contraseña</label>
+                <input id="claveRecuperada" type="password"
+                       minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <div class="campo">
+                <label for="confirmarRecuperada">Confirmar contraseña</label>
+                <input id="confirmarRecuperada" type="password"
+                       minlength="8" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" id="guardarRecuperadaBtn">
+                GUARDAR NUEVA CONTRASEÑA
+            </button>
+
+            <p id="nuevaClaveMensaje" class="mensaje"
+               role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+
+    <!-- PANEL ADMINISTRATIVO -->
+    <section id="panelCaja" hidden>
+
+        <div class="panel-titulo">
+            <div>
+                <p class="etiqueta">CAMPUS PLAYER</p>
+                <h1>Registros de <span>participantes</span></h1>
+                <p class="admin-descripcion">
+                    Información de la cuenta administradora.
+                </p>
+            </div>
+
+            <button id="salirBtn" class="boton-secundario" type="button">
+                CERRAR SESIÓN
+            </button>
+        </div>
+
+        <!-- CAMBIAR CONTRASEÑA DESDE EL PANEL -->
+        <div class="tabla-caja" style="margin-bottom:25px;">
+            <h2>Cambiar contraseña</h2>
+            <p class="admin-descripcion">
+                Actualiza la contraseña de tu cuenta.
+            </p>
+
+            <form id="cambiarClaveForm">
+                <div class="campo">
+                    <label for="nuevaClave">Nueva contraseña</label>
+                    <input id="nuevaClave" type="password"
+                           minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmarClave">Confirmar contraseña</label>
+                    <input id="confirmarClave" type="password"
+                           minlength="8" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" id="guardarClaveBtn">
+                    ACTUALIZAR CONTRASEÑA
+                </button>
+
+                <p id="claveMensaje" class="mensaje"
+                   role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="resumen">
+            <div class="resumen-card">
+                <span>Total de registros</span>
+                <strong id="totalRegistros">0</strong>
+            </div>
+            <div class="resumen-card">
+                <span>Ajedrez</span>
+                <strong id="totalAjedrez">0</strong>
+            </div>
+            <div class="resumen-card">
+                <span>Lluvia</span>
+                <strong id="totalLluvia">0</strong>
+            </div>
+            <div class="resumen-card">
+                <span>Space</span>
+                <strong id="totalSpace">0</strong>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="tabla-caja">
+            <div class="barra-tabla">
+                <input type="search" id="buscador"
+                       placeholder="Buscar por nombre, teléfono o usuario...">
+
+                <button id="actualizarBtn"
+                        class="boton-secundario" type="button">
+                    ACTUALIZAR
+                </button>
+            </div>
+
+            <p id="tablaMensaje" class="mensaje"
+               role="status" aria-live="polite"></p>
+
+            <div class="tabla-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Usuario del juego</th>
+                            <th>Juego</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrosBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>
