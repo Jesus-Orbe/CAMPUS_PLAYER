@@ -63,13 +63,6 @@ formulario.addEventListener("submit", async (event) => {
   }
 });
 
-nuevoRegistroBtn.addEventListener("click", () => {
-  formulario.reset();
-  exitoPantalla.hidden = true;
-  contenidoRegistro.hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
-
 function mostrarMensaje(texto, correcto) {
   mensaje.textContent = texto;
   mensaje.className = correcto ? "mensaje correcto" : "mensaje error";
