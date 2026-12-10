@@ -436,6 +436,20 @@ body.pagina-registro::after {
     .pagina-registro .presentacion {
         text-align: center;
     }
+  /* TITULO PIXELADO DEL FORMULARIO */
+
+.pagina-registro .titulo-pixel-formulario {
+    font-family: 'Press Start 2P', cursive;
+    color: #43eaff;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.8;
+    text-shadow: 0 0 12px rgba(67, 234, 255, 0.35);
 }
 
+@media (max-width: 480px) {
+    .pagina-registro .titulo-pixel-formulario {
+        font-size: 11px;
+    }
 }
+
