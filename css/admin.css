@@ -1,23 +1,26 @@
 .admin-contenedor { width: min(100% - 32px, 1200px); margin: 42px auto; }
 .admin-caja { width: min(100%, 520px); margin: 45px auto; }
-.boton-secundario { background: #263d2e; color: var(--texto); border: 1px solid var(--borde); }
-.boton-secundario:hover { background: #34533e; }
+.boton-secundario { background: #12314a; color: var(--texto); border: 1px solid var(--borde); }
+.boton-secundario:hover { background: #1b4566; }
 .enlace-boton {
   display: block; margin: 12px auto 0; padding: 8px; min-height: auto;
   background: transparent; color: var(--verde); text-decoration: underline; font-weight: 700;
 }
-.enlace-boton:hover { background: transparent; color: #9af7b9; }
+.enlace-boton:hover { background: transparent; color: #3fd8f5; }
 .panel-titulo { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
 .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
 .resumen-card { background: var(--panel); border: 1px solid var(--borde); border-radius: 13px; padding: 20px; }
 .resumen-card span { display: block; color: var(--suave); font-size: 13px; }
 .resumen-card strong { display: block; margin-top: 9px; color: var(--verde); font-size: 30px; }
+.resumen-card:nth-child(2) strong { color: var(--amarillo); }
+.resumen-card:nth-child(3) strong { color: var(--cian); }
+.resumen-card:nth-child(4) strong { color: var(--magenta); }
 .barra-tabla { display: flex; gap: 12px; }
 .barra-tabla input { flex: 1; }
 .tabla-scroll { width: 100%; overflow-x: auto; }
 table { width: 100%; min-width: 720px; border-collapse: collapse; }
 th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--borde); font-size: 13px; }
-th { color: var(--verde); background: #0e1a12; }
+th { color: var(--verde); background: #0b1d31; }
 td { color: var(--texto); }
 .vacio { text-align: center; color: var(--suave); padding: 28px; }
 @media (max-width: 760px) {
@@ -26,3 +29,4 @@ td { color: var(--texto); }
   .barra-tabla { flex-direction: column; }
   .barra-tabla button { width: 100%; }
 }
+
