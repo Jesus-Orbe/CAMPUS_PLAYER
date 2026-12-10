@@ -4,590 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d0b">
-  <meta name="theme-color" content="#030b18">
-
   <title>CAMPUS PLAYER | Registro</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="css/estilos.css">
-
-  <style>
-    /* =================================
-       CAMPUS PLAYER - DISEÑO NEÓN
-       ================================= */
-
-    :root {
-      --fondo: #030b18;
-      --panel: #040f1f;
-      --cyan: #43eaff;
-      --verde: #43f58a;
-      --amarillo: #ffd45a;
-      --magenta: #d94bd7;
-      --texto: #d9f7ff;
-      --texto-suave: #91b7c8;
-    }
-
-    /* FONDO */
-
-    body.pagina-registro {
-      position: relative;
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--texto);
-
-      background:
-        radial-gradient(
-          ellipse at 50% 45%,
-          rgba(12, 65, 88, .28),
-          transparent 48%
-        ),
-        linear-gradient(
-          180deg,
-          #020914 0%,
-          #061326 58%,
-          #080b20 100%
-        );
-
-      font-family: "Segoe UI", Arial, sans-serif;
-    }
-
-    /* PARTICULAS */
-
-    body.pagina-registro::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .55;
-
-      background-image:
-        radial-gradient(
-          circle,
-          rgba(67, 234, 255, .75) 1px,
-          transparent 1.8px
-        ),
-        linear-gradient(
-          90deg,
-          transparent 49.8%,
-          rgba(52, 230, 160, .10) 50%,
-          transparent 50.2%
-        );
-
-      background-size: 83px 79px, 100% 100%;
-      z-index: 0;
-    }
-
-    /* PISO GAMING */
-
-    body.pagina-registro::after {
-      content: "";
-      position: fixed;
-      left: -10%;
-      right: -10%;
-      bottom: -150px;
-      height: 42vh;
-      pointer-events: none;
-
-      transform: perspective(300px) rotateX(58deg);
-      transform-origin: top;
-
-      background:
-        linear-gradient(
-          rgba(217, 75, 215, .32) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          90deg,
-          rgba(217, 75, 215, .30) 1px,
-          transparent 1px
-        );
-
-      background-size: 48px 35px;
-
-      mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        #000 35%,
-        #000
-      );
-
-      z-index: 0;
-    }
-
-    /* CAPAS */
-
-    .pagina-registro .header,
-    .pagina-registro .contenedor,
-    .pagina-registro footer,
-    .pagina-registro .exito-pantalla {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* ENCABEZADO */
-
-    .pagina-registro .header {
-      background: rgba(3, 11, 24, .94);
-      border-bottom: 1px solid rgba(67, 234, 255, .45);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
-    }
-
-    .pagina-registro .logo {
-      color: var(--cyan);
-      text-shadow: 0 0 12px rgba(67, 234, 255, .45);
-      letter-spacing: 2px;
-    }
-
-    .pagina-registro .logo span {
-      color: var(--verde);
-    }
-
-    .pagina-registro .status,
-    .pagina-registro .etiqueta {
-      color: var(--cyan);
-      letter-spacing: 2px;
-    }
-
-    /* PRESENTACIÓN */
-
-    .pagina-registro .contenedor {
-      width: min(1120px, 92%);
-      gap: 34px;
-      align-items: center;
-    }
-
-    .pagina-registro .presentacion {
-      color: var(--texto);
-    }
-
-    .pagina-registro .presentacion h1 {
-      color: #effcff;
-      text-shadow: 0 0 18px rgba(67, 234, 255, .18);
-    }
-
-    .pagina-registro .presentacion h1 span,
-    .pagina-registro .titulo-pixel {
-      color: var(--verde);
-      text-shadow: 0 0 14px rgba(67, 245, 138, .35);
-    }
-
-    .pagina-registro .presentacion p,
-    .pagina-registro .subtitulo {
-      color: var(--texto-suave);
-    }
-
-    /* JUEGOS */
-
-    .pagina-registro .juegos-destacados span {
-      background: rgba(5, 22, 42, .88);
-      border: 1px solid rgba(67, 234, 255, .55);
-      color: var(--cyan);
-      box-shadow: inset 0 0 14px rgba(67, 234, 255, .06);
-    }
-
-    /* FORMULARIO */
-
-    .pagina-registro .formulario {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
-      padding: 34px 30px;
-
-      color: var(--texto);
-      background: rgba(4, 15, 31, .96);
-
-      border: 2px solid var(--verde);
-      outline: 1px solid rgba(67, 234, 255, .65);
-      outline-offset: 5px;
-
-      box-shadow:
-        0 0 22px rgba(67, 245, 138, .16),
-        0 0 45px rgba(67, 234, 255, .10),
-        inset 0 0 28px rgba(23, 90, 112, .10);
-    }
-
-    .pagina-registro .formulario h2 {
-      color: var(--cyan);
-      text-align: center;
-      text-shadow: 0 0 12px rgba(67, 234, 255, .35);
-    }
-
-    /* CAMPOS */
-
-    .pagina-registro .campo label {
-      color: #b9eaf2;
-    }
-
-    .pagina-registro .campo input,
-    .pagina-registro .campo select {
-      width: 100%;
-      color: #e5fbff;
-      background: #071a2c;
-      border: 1px solid #2999b5;
-      border-radius: 2px;
-
-      box-shadow: inset 0 0 12px rgba(34, 190, 220, .07);
-
-      transition: border-color .2s, box-shadow .2s;
-    }
-
-    .pagina-registro .campo input::placeholder {
-      color: #7397a8;
-    }
-
-    .pagina-registro .campo input:focus,
-    .pagina-registro .campo select:focus {
-      outline: none;
-      border-color: var(--cyan);
-
-      box-shadow:
-        0 0 0 2px rgba(67, 234, 255, .13),
-        0 0 14px rgba(67, 234, 255, .22);
-    }
-
-    .pagina-registro .campo select option {
-      color: var(--texto);
-      background: #071a2c;
-    }
-
-    /* TEXTOS */
-
-    .pagina-registro .ayuda-campo,
-    .pagina-registro .privacidad {
-      color: #8eafbf;
-    }
-
-    /* BOTONES */
-
-    .pagina-registro #btnEnviar,
-    .pagina-registro #nuevoRegistroBtn {
-      width: 100%;
-
-      color: #03140d;
-
-      background: linear-gradient(
-        180deg,
-        #72ff9e,
-        #35e879
-      );
-
-      border: 1px solid #a2ffc0;
-      border-radius: 2px;
-
-      font-weight: 800;
-      letter-spacing: 1px;
-
-      box-shadow: 0 0 16px rgba(67, 245, 138, .28);
-
-      transition:
-        transform .2s,
-        filter .2s,
-        box-shadow .2s;
-    }
-
-    .pagina-registro #btnEnviar:hover,
-    .pagina-registro #nuevoRegistroBtn:hover {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
-
-      box-shadow: 0 0 24px rgba(67, 245, 138, .42);
-    }
-
-    /* MENSAJES */
-
-    .pagina-registro .mensaje {
-      color: var(--cyan);
-    }
-
-    /* PIE DE PÁGINA */
-
-    .pagina-registro footer {
-      color: #7696a7;
-      border-top: 1px solid rgba(67, 234, 255, .18);
-    }
-
-    /* REGISTRO EXITOSO */
-
-    .pagina-registro .exito-pantalla {
-      background:
-        radial-gradient(
-          circle at center,
-          rgba(20, 86, 83, .35),
-          transparent 55%
-        ),
-        #030b18;
-
-      color: var(--texto);
-    }
-
-    .pagina-registro .exito-contenido {
-      background: rgba(4, 15, 31, .96);
-      border: 2px solid var(--verde);
-
-      outline: 1px solid rgba(67, 234, 255, .65);
-      outline-offset: 5px;
-
-      box-shadow: 0 0 30px rgba(67, 245, 138, .18);
-    }
-
-    .pagina-registro .exito-contenido h1 {
-      color: var(--verde);
-      text-shadow: 0 0 14px rgba(67, 245, 138, .35);
-    }
-
-    .pagina-registro .exito-contenido p {
-      color: var(--texto-suave);
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 760px) {
-
-      .pagina-registro .contenedor {
-        width: min(94%, 520px);
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding-top: 28px;
-      }
-
-      .pagina-registro .formulario {
-        max-width: none;
-        padding: 28px 20px;
-      }
-
-      .pagina-registro .presentacion {
-        text-align: center;
-      }
-
-    }
-  </style>
-
 </head>
-
 <body class="pagina-registro">
-
-  <!-- ENCABEZADO -->
-
   <header class="header">
     <a class="logo logo-pixel" href="index.html">CAMPUS<span>PLAYER</span></a>
-    <a class="logo logo-pixel" href="index.html">
-      CAMPUS<span>PLAYER</span>
-    </a>
-
     <span class="status">● SISTEMA ACTIVO</span>
   </header>
 
-  <!-- CONTENIDO PRINCIPAL -->
-
   <main class="contenedor" id="contenidoRegistro">
-
-    <!-- PRESENTACIÓN -->
-
     <section class="presentacion">
-
       <p class="etiqueta">PLATAFORMA DE REGISTRO</p>
       <h1>BIENVENIDO A <span class="titulo-pixel">CAMPUS PLAYER</span></h1>
       <p>Registra tu participación y cuéntanos cuál de nuestros juegos has probado.</p>
-
-      <h1>
-        BIENVENIDO A
-        <span class="titulo-pixel">CAMPUS PLAYER</span>
-      </h1>
-
-      <p>
-        Registra tu participación y cuéntanos cuál de nuestros juegos has probado.
-      </p>
-
       <div class="juegos-destacados" aria-label="Juegos disponibles">
-
         <span>🎮 Ajedrez Battle Cats</span>
-
         <span>🌧️ Call of Rain</span>
-
         <span>🚀 Space waves</span>
-
       </div>
-
     </section>
 
-    <!-- FORMULARIO DE REGISTRO -->
-
     <section class="formulario">
-
       <h2>🎮 Registro de jugador</h2>
       <p class="subtitulo">Completa todos los campos solicitados.</p>
-
-      <p class="subtitulo">
-        Completa todos los campos solicitados.
-      </p>
-
       <form id="formEncuesta">
-
         <div class="campo">
-
           <label for="nombre">Nombre completo</label>
           <input type="text" id="nombre" maxlength="120" placeholder="Ingresa tus nombres y apellidos" autocomplete="name" required>
-
-          <input
-            type="text"
-            id="nombre"
-            maxlength="120"
-            placeholder="Ingresa tus nombres y apellidos"
-            autocomplete="name"
-            required
-          >
-
         </div>
-
         <div class="campo">
-
           <label for="telefono">Número de teléfono</label>
           <input type="tel" id="telefono" placeholder="Ej. 0991234567" inputmode="numeric" autocomplete="tel" maxlength="10" minlength="10" pattern="[0-9]{10}" required>
           <small class="ayuda-campo">Ingresa exactamente 10 números.</small>
-
-          <input
-            type="tel"
-            id="telefono"
-            placeholder="Ej. 0991234567"
-            inputmode="numeric"
-            autocomplete="tel"
-            maxlength="10"
-            minlength="10"
-            pattern="[0-9]{10}"
-            required
-          >
-
-          <small class="ayuda-campo">
-            Ingresa exactamente 10 números.
-          </small>
-
         </div>
-
         <div class="campo">
           <label for="usuario">Usuario registrado en el juego</label>
           <input type="text" id="usuario" maxlength="60" placeholder="Ingresa tu nombre de usuario" required>
-
-          <label for="usuario">
-            Usuario registrado en el juego
-          </label>
-
-          <input
-            type="text"
-            id="usuario"
-            maxlength="60"
-            placeholder="Ingresa tu nombre de usuario"
-            required
-          >
-
         </div>
-
         <div class="campo">
           <label for="juego">Selecciona el juego que utilizaste</label>
-
-          <label for="juego">
-            Selecciona el juego que utilizaste
-          </label>
-
           <select id="juego" required>
-
             <option value="">Selecciona un juego</option>
             <option value="Ajedrez Battle Cats">♟️ Ajedrez Battle Cats</option>
             <option value="Call of Rain">🌧️ Call of Rain</option>
             <option value="Space waves">🚀 Space waves</option>
-
-            <option value="Ajedrez Battle Cats">
-              ♟️ Ajedrez Battle Cats
-            </option>
-
-            <option value="Call of Rain">
-              🌧️ Call of Rain
-            </option>
-
-            <option value="Space waves">
-              🚀 Space waves
-            </option>
-
           </select>
-
         </div>
         <p class="privacidad">Tus datos serán utilizados únicamente para el registro y análisis de participación.</p>
         <button type="submit" id="btnEnviar">🎮 REGISTRAR PARTICIPACIÓN</button>
         <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-
-        <p class="privacidad">
-          Tus datos serán utilizados únicamente para el registro y análisis de participación.
-        </p>
-
-        <button type="submit" id="btnEnviar">
-          🎮 REGISTRAR PARTICIPACIÓN
-        </button>
-
-        <p
-          id="mensaje"
-          class="mensaje"
-          role="status"
-          aria-live="polite"
-        ></p>
-
       </form>
-
     </section>
-
   </main>
 
   <section id="exitoPantalla" class="exito-pantalla" hidden role="status" aria-live="polite">
-  <!-- PANTALLA DE REGISTRO EXITOSO -->
-
-  <section
-    id="exitoPantalla"
-    class="exito-pantalla"
-    hidden
-    role="status"
-    aria-live="polite"
-  >
-
     <div class="exito-contenido">
-
       <div class="exito-icono">🏆</div>
-
       <p class="etiqueta">CAMPUS PLAYER</p>
-
       <h1>¡REGISTRO EXITOSO!</h1>
-
       <p>Su registro fue exitoso.</p>
       <p class="exito-secundario">Gracias por participar. ¡Nos vemos en el juego!</p>
-
-      <p class="exito-secundario">
-        Gracias por participar. ¡Nos vemos en el juego!
-      </p>
-
-      <button type="button" id="nuevoRegistroBtn">
-        REGISTRAR OTRO PARTICIPANTE
-      </button>
-
+      <button type="button" id="nuevoRegistroBtn">REGISTRAR OTRO PARTICIPANTE</button>
     </div>
-
   </section>
 
   <footer><p>CAMPUS PLAYER © 2026 | Todos los derechos reservados</p></footer>
-  <!-- PIE DE PÁGINA -->
-
-  <footer>
-    <p>
-      CAMPUS PLAYER © 2026 | Todos los derechos reservados
-    </p>
-  </footer>
-
-  <!-- CONEXIÓN CON SUPABASE -->
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script src="js/supabase.js"></script>
-
   <script src="js/encuesta.js"></script>
-
 </body>
 </html>
