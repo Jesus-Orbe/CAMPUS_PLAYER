@@ -1,4 +1,3 @@
-
 const formulario = document.getElementById("formEncuesta");
 const mensaje = document.getElementById("mensaje");
 const boton = document.getElementById("btnEnviar");
