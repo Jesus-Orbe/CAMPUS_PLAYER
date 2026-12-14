@@ -1,25 +1,24 @@
-
 * { box-sizing: border-box; }
+
 :root {
-  --fondo: #0a1122;
-  --panel: #0a182b;
-  --panel2: #10233a;
-  --verde: #5cf291;
-  --verde-oscuro: #2fbf6a;
-  --texto: #e8f6ff;
-  --suave: #9fc3d6;
-  --borde: #1f6680;
-  --cian: #3fd8f5;
-  --amarillo: #ffc94a;
-  --magenta: #ee5fd6;
+  --fondo: #080d0b;
+  --panel: #101914;
+  --panel2: #17251c;
+  --verde: #39e75f;
+  --verde-oscuro: #1da85a;
+  --texto: #f1f7f2;
+  --suave: #a9b9ad;
+  --borde: #244b32;
 }
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #14294a, var(--fondo) 58%);
+  background: radial-gradient(circle at top, #173522, var(--fondo) 58%);
   color: var(--texto);
   font-family: Arial, Helvetica, sans-serif;
 }
+
 .header {
   min-height: 70px;
   padding: 16px clamp(18px, 5vw, 70px);
@@ -27,9 +26,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: rgba(8, 17, 33, .96);
+  background: rgba(8, 15, 11, .96);
   border-bottom: 1px solid var(--borde);
 }
+
 .logo {
   color: var(--texto);
   font-weight: 900;
@@ -37,14 +37,16 @@ body {
   font-size: 22px;
   text-decoration: none;
 }
+
 .logo span, h1 span { color: var(--verde); }
-h2 { color: var(--cian); }
+
 .status, .etiqueta {
   color: var(--verde);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.3px;
 }
+
 .contenedor {
   width: min(100% - 32px, 1100px);
   margin: 55px auto;
@@ -53,61 +55,79 @@ h2 { color: var(--cian); }
   gap: 38px;
   align-items: center;
 }
+
 .presentacion h1, .admin-caja h1, .panel-titulo h1 {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.2;
   margin: 12px 0;
 }
+
 .presentacion > p:last-of-type, .admin-descripcion {
   color: var(--suave);
   line-height: 1.6;
 }
+
 .formulario, .admin-caja, .tabla-caja {
-  background: rgba(10, 24, 43, .97);
+  background: rgba(16, 25, 20, .97);
   border: 1px solid var(--borde);
   border-radius: 18px;
   padding: clamp(20px, 4vw, 32px);
   box-shadow: 0 18px 50px #0006;
 }
+
 h2 { margin: 0 0 8px; }
 .subtitulo { color: var(--suave); margin: 0 0 24px; }
 .campo { display: flex; flex-direction: column; gap: 8px; margin: 17px 0; }
 label { font-size: 14px; font-weight: 700; }
+
 input, select {
   width: 100%;
   min-height: 46px;
   padding: 12px 14px;
   color: var(--texto);
-  background: #0b1d31;
+  background: #0b160f;
   border: 1px solid var(--borde);
   border-radius: 9px;
   outline: none;
 }
-input:focus, select:focus { border-color: var(--cian); box-shadow: 0 0 0 3px #3fd8f530; }
+
+input:focus, select:focus {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px #39e75f20;
+}
+
 button {
   min-height: 46px;
   border: 0;
   border-radius: 9px;
   padding: 12px 18px;
   background: var(--verde);
-  color: #061a12;
+  color: #07140c;
   font-weight: 900;
   cursor: pointer;
 }
-button:hover { background: #8dffb4; }
+
+button:hover { background: #65f09a; }
 button:disabled { opacity: .6; cursor: wait; }
 form > button[type="submit"] { width: 100%; margin-top: 12px; }
-.privacidad, .ayuda-campo { color: var(--suave); font-size: 12px; line-height: 1.5; }
+
+.privacidad, .ayuda-campo {
+  color: var(--suave);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .ayuda-campo { margin-top: -3px; }
-.etiqueta { color: var(--amarillo); }
-.status { color: var(--cian); }
-.juegos-destacados span:nth-child(1) { border-color: var(--amarillo); color: var(--amarillo); }
-.juegos-destacados span:nth-child(2) { border-color: var(--cian); color: var(--cian); }
-.juegos-destacados span:nth-child(3) { border-color: var(--magenta); color: var(--magenta); }
 .mensaje { min-height: 20px; font-size: 14px; line-height: 1.5; }
 .mensaje.error { color: #ff8888; }
 .mensaje.correcto { color: var(--verde); }
-.juegos-destacados { display: grid; gap: 12px; margin-top: 28px; }
+
+.juegos-destacados {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+}
+
 .juegos-destacados span {
   display: inline-flex;
   align-items: center;
@@ -116,22 +136,26 @@ form > button[type="submit"] { width: 100%; margin-top: 12px; }
   padding: 11px 14px;
   border: 1px solid var(--borde);
   border-radius: 10px;
-  background: #0a182bcc;
+  background: #101914cc;
   color: var(--texto);
   font-weight: 700;
 }
+
 .pagina-registro .logo-pixel,
 .pagina-registro .titulo-pixel {
   font-family: "Press Start 2P", "Courier New", monospace;
   letter-spacing: 0;
-  text-shadow: 3px 3px 0 #14603f;
+  text-shadow: 3px 3px 0 #145b2b;
 }
+
 .pagina-registro .logo-pixel { font-size: clamp(12px, 2vw, 18px); }
+
 .pagina-registro .titulo-pixel {
   display: inline-block;
   font-size: clamp(17px, 2.6vw, 27px);
   line-height: 1.7;
 }
+
 .exito-pantalla {
   min-height: calc(100vh - 110px);
   width: 100%;
@@ -139,66 +163,444 @@ form > button[type="submit"] { width: 100%; margin-top: 12px; }
   display: grid;
   place-items: center;
   text-align: center;
-  background: radial-gradient(circle at center, #14294a 0%, #0a1122 68%);
+  background: radial-gradient(circle at center, #153d24 0%, #080d0b 68%);
 }
+
 .exito-pantalla[hidden] { display: none !important; }
+
 .exito-contenido {
   width: min(100%, 700px);
   padding: clamp(28px, 6vw, 60px);
   border: 1px solid var(--borde);
   border-radius: 22px;
-  background: #0a182b;
-  box-shadow: 0 20px 70px #0009, 0 0 35px #5cf29118;
+  background: #101914;
+  box-shadow: 0 20px 70px #0009, 0 0 35px #39e75f18;
 }
+
 .exito-icono { font-size: clamp(54px, 10vw, 90px); margin-bottom: 18px; }
+
 .exito-contenido h1 {
   color: var(--verde);
   font-size: clamp(28px, 6vw, 48px);
   line-height: 1.2;
   margin: 16px 0;
-  text-shadow: 3px 3px 0 #14603f;
+  text-shadow: 3px 3px 0 #145b2b;
 }
+
 .exito-contenido > p:not(.etiqueta) { font-size: clamp(18px, 3vw, 24px); }
 .exito-secundario { color: var(--suave); font-size: 15px !important; }
 .exito-contenido button { margin-top: 18px; }
 footer { text-align: center; color: var(--suave); padding: 20px; font-size: 12px; }
 [hidden] { display: none !important; }
-@media (max-width: 760px) {
-  .contenedor { grid-template-columns: 1fr; margin: 32px auto; gap: 24px; }
-  .header { align-items: flex-start; }
-  .status { text-align: right; }
-  .juegos-destacados span { width: 100%; }
+
+/* CAMPUS PLAYER: ajustes visuales exclusivos de la página de registro.
+   Se conservan los colores originales y no se altera el panel administrativo. */
+.pagina-registro {
+  min-height: 100vh;
+  overflow-x: hidden;
 }
- 
-/* Personaje que saluda */
-.pagina-registro .contenedor { width: min(100% - 32px, 1360px); grid-template-columns: 1fr 1fr 290px; gap: 30px; }
-.personaje { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.globo {
-  position: relative; margin: 0; padding: 14px 18px; max-width: 260px;
-  background: var(--texto); color: #0a1122; border: 3px solid var(--cian);
-  border-radius: 16px; font-weight: 800; line-height: 1.4; text-align: center;
+
+.pagina-registro .header {
+  min-height: 78px;
+  padding: 18px clamp(20px, 5.2vw, 82px);
 }
-.globo::after {
-  content: ""; position: absolute; top: 100%; left: 45%;
-  border: 10px solid transparent; border-top: 14px solid var(--cian);
+
+.pagina-registro .contenedor {
+  width: min(100% - 48px, 1280px);
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 580px);
+  gap: clamp(42px, 7vw, 100px);
+  margin: clamp(42px, 5vw, 68px) auto;
+  align-items: center;
 }
-.personaje-figura { position: relative; width: 100%; max-width: 290px; aspect-ratio: 270 / 500; }
-.personaje-figura img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.personaje-mano { transform-origin: 67.4% 23.75%; animation: saludar 1.2s ease-in-out infinite; }
-@keyframes saludar { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(10deg); } }
-@media (max-width: 1100px) {
-  .pagina-registro .contenedor { grid-template-columns: 1fr 1fr; }
-  .personaje { grid-column: 1 / -1; }
-  .personaje-figura { max-width: 220px; }
+
+.pagina-registro .presentacion {
+  max-width: 590px;
+  padding: 10px 0;
 }
-@media (max-width: 760px) {
-  .pagina-registro .contenedor { grid-template-columns: 1fr; }
+
+.pagina-registro .presentacion .etiqueta {
+  margin-bottom: 20px;
 }
- 
-/* "Bienvenido a" también pixelado */
+
 .pagina-registro .presentacion h1 {
-  font-family: "Press Start 2P", "Courier New", monospace;
-  font-size: clamp(17px, 2.6vw, 27px);
-  line-height: 1.7;
-  text-shadow: 3px 3px 0 #14603f;
+  max-width: 620px;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.42;
+  margin: 14px 0 20px;
+}
+
+.pagina-registro .titulo-pixel {
+  font-size: clamp(18px, 2.35vw, 29px);
+  line-height: 1.8;
+}
+
+.pagina-registro .presentacion > p:last-of-type {
+  max-width: 540px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.pagina-registro .juegos-destacados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.pagina-registro .juegos-destacados span {
+  width: fit-content;
+  min-height: 48px;
+  padding: 12px 16px;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.pagina-registro .juegos-destacados span:hover {
+  transform: translateY(-3px);
+  background: #17251c;
+}
+
+.pagina-registro .formulario {
+  width: 100%;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: 20px;
+}
+
+.pagina-registro .formulario h2 {
+  font-size: clamp(21px, 1.8vw, 27px);
+  line-height: 1.35;
+}
+
+.pagina-registro .subtitulo {
+  margin: 6px 0 25px;
+  line-height: 1.5;
+}
+
+.pagina-registro .campo {
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.pagina-registro label {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.pagina-registro input,
+.pagina-registro select {
+  min-height: 52px;
+  padding: 13px 16px;
+  font-size: 15px;
+  border-radius: 11px;
+}
+
+.pagina-registro .privacidad {
+  margin: 18px 0 20px;
+  line-height: 1.65;
+}
+
+.pagina-registro #btnEnviar {
+  min-height: 54px;
+  border-radius: 11px;
+  font-size: 14px;
+  letter-spacing: .25px;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.pagina-registro #btnEnviar:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.pagina-registro .mensaje {
+  margin-bottom: 0;
+}
+
+.pagina-registro footer {
+  padding: 18px 16px 24px;
+}
+
+/* Pantallas medianas: conserva dos columnas sin comprimir el formulario. */
+@media (max-width: 980px) {
+  .pagina-registro .contenedor {
+    grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr);
+    gap: 30px;
+    width: min(100% - 36px, 900px);
+  }
+
+  .pagina-registro .presentacion h1 {
+    font-size: clamp(27px, 3.5vw, 36px);
+  }
+
+  .pagina-registro .titulo-pixel {
+    font-size: clamp(16px, 2vw, 22px);
+  }
+
+  .pagina-registro .juegos-destacados {
+    gap: 9px;
+  }
+}
+
+/* Teléfonos y tabletas en vertical. */
+@media (max-width: 760px) {
+  .pagina-registro .header {
+    min-height: 66px;
+    padding: 15px 18px;
+    align-items: center;
+  }
+
+  .pagina-registro .logo-pixel {
+    font-size: clamp(10px, 3vw, 14px);
+  }
+
+  .pagina-registro .status {
+    font-size: 9px;
+    letter-spacing: .8px;
+    text-align: right;
+  }
+
+  .pagina-registro .contenedor {
+    width: min(100% - 32px, 560px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin: 30px auto 24px;
+  }
+
+  .pagina-registro .presentacion {
+    max-width: none;
+    padding: 4px 2px 0;
+    text-align: left;
+  }
+
+  .pagina-registro .presentacion .etiqueta {
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+
+  .pagina-registro .presentacion h1 {
+    font-size: clamp(25px, 7vw, 36px);
+    line-height: 1.45;
+    margin: 10px 0 12px;
+  }
+
+  .pagina-registro .titulo-pixel {
+    font-size: clamp(16px, 4.6vw, 23px);
+    line-height: 1.8;
+  }
+
+  .pagina-registro .presentacion > p:last-of-type {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .pagina-registro .juegos-destacados {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .pagina-registro .juegos-destacados span {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+  }
+
+  .pagina-registro .formulario {
+    padding: 23px 20px;
+    border-radius: 16px;
+  }
+
+  .pagina-registro .formulario h2 {
+    font-size: 21px;
+  }
+
+  .pagina-registro .subtitulo {
+    font-size: 14px;
+    margin-bottom: 21px;
+  }
+
+  .pagina-registro .campo {
+    margin: 16px 0;
+  }
+
+  .pagina-registro input,
+  .pagina-registro select {
+    min-height: 50px;
+    font-size: 16px; /* Evita el zoom automático en varios navegadores móviles. */
+  }
+
+  .pagina-registro #btnEnviar {
+    min-height: 52px;
+    font-size: 13px;
+  }
+
+  .pagina-registro footer {
+    font-size: 11px;
+    padding: 16px 12px 22px;
+  }
+}
+
+/* Teléfonos estrechos. */
+@media (max-width: 380px) {
+  .pagina-registro .header {
+    padding-inline: 12px;
+  }
+
+  .pagina-registro .logo-pixel {
+    font-size: 9px;
+  }
+
+  .pagina-registro .status {
+    font-size: 8px;
+  }
+
+  .pagina-registro .contenedor {
+    width: calc(100% - 24px);
+  }
+
+  .pagina-registro .formulario {
+    padding: 20px 15px;
+  }
+
+  .pagina-registro .presentacion h1 {
+    font-size: 24px;
+  }
+
+  .pagina-registro .titulo-pixel {
+    font-size: 15px;
+  }
+}
+
+
+/* PALETA REFERENCIAL FERIA CAMPUS PLAYER
+   Azul noche + azul eléctrico + cian + violeta/magenta.
+   Aplicada únicamente a la página pública de registro. */
+.pagina-registro {
+  background:
+    radial-gradient(ellipse at 12% 12%, #101a78 0%, transparent 38%),
+    radial-gradient(ellipse at 88% 18%, #3b087a 0%, transparent 34%),
+    linear-gradient(135deg, #020725 0%, #050b35 52%, #08052b 100%);
+  color: #f4f7ff;
+}
+
+.pagina-registro .header {
+  background: rgba(2, 5, 31, .96);
+  border-bottom: 1px solid #1749c9;
+  box-shadow: 0 3px 22px #087bff25;
+}
+
+.pagina-registro .logo,
+.pagina-registro .logo-pixel { color: #f4f7ff; }
+
+.pagina-registro .logo span,
+.pagina-registro h1 span,
+.pagina-registro .titulo-pixel { color: #00e5ff; }
+
+.pagina-registro .status,
+.pagina-registro .etiqueta { color: #21dfff; }
+
+.pagina-registro .presentacion h1 {
+  color: #f4f7ff;
+  text-shadow: 0 0 18px #147bff40;
+}
+
+.pagina-registro .titulo-pixel {
+  text-shadow: 3px 3px 0 #4b0b9d, 0 0 18px #00cfff55;
+}
+
+.pagina-registro .presentacion > p:last-of-type,
+.pagina-registro .subtitulo,
+.pagina-registro .privacidad,
+.pagina-registro .ayuda-campo,
+.pagina-registro footer { color: #b8c9f4; }
+
+.pagina-registro .formulario {
+  background: linear-gradient(145deg, rgba(7, 17, 66, .98), rgba(12, 9, 55, .98));
+  border: 1px solid #176bd7;
+  box-shadow: 0 18px 50px #0008, 0 0 24px #087bff24;
+}
+
+.pagina-registro .formulario h2 { color: #28dfff; }
+
+.pagina-registro input,
+.pagina-registro select {
+  color: #f4f7ff;
+  background: #07143f;
+  border: 1px solid #2456a8;
+}
+
+.pagina-registro input::placeholder { color: #8295c4; }
+
+.pagina-registro input:focus,
+.pagina-registro select:focus {
+  border-color: #00e5ff;
+  box-shadow: 0 0 0 3px #00d9ff25, 0 0 14px #00d9ff20;
+}
+
+.pagina-registro .juegos-destacados span {
+  background: rgba(5, 13, 55, .9);
+  color: #f5f7ff;
+  border-color: #167bff;
+  box-shadow: inset 0 0 12px #126bff12;
+}
+
+.pagina-registro .juegos-destacados span:nth-child(1) {
+  border-color: #ffd43b;
+  color: #ffe36a;
+}
+
+.pagina-registro .juegos-destacados span:nth-child(2) {
+  border-color: #00e5ff;
+  color: #43eaff;
+}
+
+.pagina-registro .juegos-destacados span:nth-child(3) {
+  border-color: #e34bff;
+  color: #f17aff;
+}
+
+.pagina-registro .juegos-destacados span:hover {
+  background: #101b62;
+  box-shadow: 0 0 16px #247dff35;
+}
+
+.pagina-registro #btnEnviar,
+.pagina-registro button {
+  background: linear-gradient(100deg, #087cff, #00cfff 55%, #a72cff);
+  color: #ffffff;
+  box-shadow: 0 5px 18px #075dff45;
+}
+
+.pagina-registro #btnEnviar:hover,
+.pagina-registro button:hover {
+  background: linear-gradient(100deg, #2690ff, #21e4ff 55%, #c14cff);
+  filter: brightness(1.06);
+}
+
+.pagina-registro .mensaje.correcto { color: #31e6ff; }
+
+.pagina-registro .exito-pantalla {
+  background:
+    radial-gradient(circle at 50% 35%, #171b78 0%, transparent 48%),
+    linear-gradient(135deg, #020725, #08052b);
+}
+
+.pagina-registro .exito-contenido {
+  background: linear-gradient(145deg, #071442, #10083f);
+  border-color: #267bff;
+  box-shadow: 0 20px 70px #0009, 0 0 32px #8b27ff30;
+}
+
+.pagina-registro .exito-contenido h1 {
+  color: #28dfff;
+  text-shadow: 3px 3px 0 #5a0ba5, 0 0 18px #00dfff55;
+}
+
+.pagina-registro .exito-secundario { color: #b8c9f4 !important; }
+
+@media (max-width: 760px) {
+  .pagina-registro .formulario {
+    background: linear-gradient(145deg, rgba(7, 17, 66, .99), rgba(12, 9, 55, .99));
+  }
 }
