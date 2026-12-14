@@ -3,11 +3,11 @@
   --fondo: #080d0b;
   --panel: #101914;
   --panel2: #17251c;
-  --verde: #39e75f;
-  --verde-oscuro: #1da85a;
+  --verde: #00cfff;
+  --verde-oscuro: #4169ff;
   --texto: #f1f7f2;
   --suave: #a9b9ad;
-  --borde: #244b32;
+  --borde: #244b78;
 }
 body {
   margin: 0;
@@ -78,7 +78,7 @@ input, select {
   border-radius: 9px;
   outline: none;
 }
-input:focus, select:focus { border-color: var(--verde); box-shadow: 0 0 0 3px #39e75f20; }
+input:focus, select:focus { border-color: var(--verde); box-shadow: 0 0 0 3px #00cfff20; }
 button {
   min-height: 46px;
   border: 0;
@@ -89,7 +89,7 @@ button {
   font-weight: 900;
   cursor: pointer;
 }
-button:hover { background: #65f09a; }
+button:hover { background: #65e5ff; }
 button:disabled { opacity: .6; cursor: wait; }
 form > button[type="submit"] { width: 100%; margin-top: 12px; }
 .privacidad, .ayuda-campo { color: var(--suave); font-size: 12px; line-height: 1.5; }
@@ -138,7 +138,7 @@ form > button[type="submit"] { width: 100%; margin-top: 12px; }
   border: 1px solid var(--borde);
   border-radius: 22px;
   background: #101914;
-  box-shadow: 0 20px 70px #0009, 0 0 35px #39e75f18;
+  box-shadow: 0 20px 70px #0009, 0 0 35px #00cfff18;
 }
 .exito-icono { font-size: clamp(54px, 10vw, 90px); margin-bottom: 18px; }
 .exito-contenido h1 {
@@ -158,4 +158,91 @@ footer { text-align: center; color: var(--suave); padding: 20px; font-size: 12px
   .header { align-items: flex-start; }
   .status { text-align: right; }
   .juegos-destacados span { width: 100%; }
+}
+.exito-contenido h1 {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  letter-spacing: 0;
+  font-size: clamp(18px, 4vw, 30px);
+  line-height: 1.7;
+}
+
+/* Copa con fuegos artificiales */
+.copa-fuegos {
+  position: relative;
+  display: inline-block;
+  width: 150px;
+  height: 125px;
+}
+
+.copa-fuegos .copa {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 85px;
+  z-index: 2;
+}
+
+.copa-fuegos .chispa {
+  position: absolute;
+  left: 50%;
+  bottom: 55px;
+  color: #00cfff;
+  font-size: 25px;
+  opacity: 0;
+  animation: fuegosCopa 1.5s ease-out infinite;
+}
+
+.copa-fuegos .chispa1 {
+  --x: -55px;
+  --y: -65px;
+  animation-delay: 0s;
+}
+
+.copa-fuegos .chispa2 {
+  --x: 45px;
+  --y: -75px;
+  animation-delay: .3s;
+}
+
+.copa-fuegos .chispa3 {
+  --x: -25px;
+  --y: -95px;
+  animation-delay: .6s;
+}
+
+.copa-fuegos .chispa4 {
+  --x: 65px;
+  --y: -35px;
+  animation-delay: .9s;
+}
+
+.copa-fuegos .chispa5 {
+  --x: -65px;
+  --y: -35px;
+  animation-delay: 1.2s;
+}
+
+@keyframes fuegosCopa {
+  0% {
+    transform: translate(-50%, 0) scale(.3);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(calc(-50% + var(--x)), var(--y)) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Título pixelado del registro exitoso */
+.exito-contenido h1 {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  letter-spacing: 0;
+  font-size: clamp(18px, 4vw, 30px);
+  line-height: 1.7;
 }
