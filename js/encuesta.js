@@ -1,10 +1,10 @@
+
 const formulario = document.getElementById("formEncuesta");
 const mensaje = document.getElementById("mensaje");
 const boton = document.getElementById("btnEnviar");
 const telefonoInput = document.getElementById("telefono");
 const contenidoRegistro = document.getElementById("contenidoRegistro");
 const exitoPantalla = document.getElementById("exitoPantalla");
-const nuevoRegistroBtn = document.getElementById("nuevoRegistroBtn");
 
 // Permite escribir únicamente números y limita el campo a 10 dígitos.
 telefonoInput.addEventListener("input", () => {
@@ -62,13 +62,6 @@ formulario.addEventListener("submit", async (event) => {
     boton.disabled = false;
     boton.textContent = "🎮 REGISTRAR PARTICIPACIÓN";
   }
-});
-
-nuevoRegistroBtn.addEventListener("click", () => {
-  formulario.reset();
-  exitoPantalla.hidden = true;
-  contenidoRegistro.hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 function mostrarMensaje(texto, correcto) {
